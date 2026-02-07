@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reconciliation Tool</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ccc; padding: 8px; }
+        th { background: #eee; }
+    </style>
+</head>
+<body>
+
+<h2>Transaction Reconciliation</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    <label>Statement File:</label><br>
+    <input type="file" name="statement" required><br><br>
+
+    <label>Settlement File:</label><br>
+    <input type="file" name="settlement" required><br><br>
+
+    <button type="submit">Upload & Process</button>
+</form>
+
+{% if success %}
+    <h3>Processed Successfully</h3>
+    {{ tables | safe }}
+{% endif %}
+
+</body>
+</html>
